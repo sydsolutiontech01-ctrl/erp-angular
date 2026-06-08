@@ -1,0 +1,31 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h2>Finance</h2>
+      <p>Receivables, payables, cash position, and period close tasks.</p>
+    </div>
+    <button class="primary-action" type="button">Record Payment</button>
+  </header>
+
+  <article class="table-panel">
+    <h3>Account Snapshot</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Account</th>
+          <th>Current</th>
+          <th>Overdue</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of accounts; track item.account) {
+          <tr>
+            <td>{{ item.account }}</td>
+            <td>{{ item.current }}</td>
+            <td>{{ item.overdue }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </article>
+</section>

@@ -1,0 +1,31 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h2>People</h2>
+      <p>Employees, roles, shifts, attendance, and staffing needs.</p>
+    </div>
+    <button class="primary-action" type="button">Add Employee</button>
+  </header>
+
+  <article class="table-panel">
+    <h3>Team Directory</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Role</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of team; track item.name) {
+          <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.role }}</td>
+            <td><span class="status">{{ item.status }}</span></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </article>
+</section>

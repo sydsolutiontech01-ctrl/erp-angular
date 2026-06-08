@@ -1,0 +1,33 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h2>Sales</h2>
+      <p>Quotes, customer orders, fulfillment status, and revenue pipeline.</p>
+    </div>
+    <button class="primary-action" type="button">Create Order</button>
+  </header>
+
+  <article class="table-panel">
+    <h3>Recent Sales Orders</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Customer</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of orders; track item.order) {
+          <tr>
+            <td>{{ item.order }}</td>
+            <td>{{ item.customer }}</td>
+            <td>{{ item.total }}</td>
+            <td><span class="status">{{ item.status }}</span></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </article>
+</section>

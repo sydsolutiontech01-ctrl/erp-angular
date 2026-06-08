@@ -1,0 +1,33 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h2>Purchasing</h2>
+      <p>Purchase requests, vendor orders, receipts, and approvals.</p>
+    </div>
+    <button class="primary-action" type="button">New Purchase Order</button>
+  </header>
+
+  <article class="table-panel">
+    <h3>Purchase Orders</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>PO</th>
+          <th>Vendor</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of requests; track item.po) {
+          <tr>
+            <td>{{ item.po }}</td>
+            <td>{{ item.vendor }}</td>
+            <td>{{ item.total }}</td>
+            <td><span class="status">{{ item.status }}</span></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </article>
+</section>

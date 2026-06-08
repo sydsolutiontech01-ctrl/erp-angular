@@ -1,0 +1,33 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h2>Inventory</h2>
+      <p>Stock levels, locations, reorder points, and movement history.</p>
+    </div>
+    <button class="primary-action" type="button">Adjust Stock</button>
+  </header>
+
+  <article class="table-panel">
+    <h3>Current Stock</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>SKU</th>
+          <th>Item</th>
+          <th>Location</th>
+          <th>Qty</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of stock; track item.sku) {
+          <tr>
+            <td>{{ item.sku }}</td>
+            <td>{{ item.item }}</td>
+            <td>{{ item.location }}</td>
+            <td>{{ item.qty }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </article>
+</section>

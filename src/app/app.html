@@ -1,0 +1,40 @@
+<div class="erp-shell">
+  <aside class="sidebar" aria-label="Primary navigation">
+    <a class="brand" routerLink="/dashboard" aria-label="ERP home">
+      <span class="brand-mark">E</span>
+      <span>
+        <strong>ERP Core</strong>
+        <small>Operations</small>
+      </span>
+    </a>
+
+    <nav class="nav-list">
+      @for (item of navItems; track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Workspace</p>
+        <h1>SYD ERP</h1>
+      </div>
+      <div class="topbar-actions" aria-label="Quick status">
+        <span>Branch: Main</span>
+        <span>Period: Q2 2026</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <router-outlet />
+    </main>
+  </div>
+</div>
