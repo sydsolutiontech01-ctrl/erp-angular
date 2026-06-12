@@ -1,0 +1,16 @@
+<div class="pagination">
+  <p>
+    Showing <strong>{{ startItem }}</strong>-<strong>{{ endItem }}</strong>
+    of <strong>{{ totalItems }}</strong> {{ label }}
+  </p>
+
+  <p-paginator
+    [first]="first"
+    [rows]="pageSize"
+    [totalRecords]="totalItems"
+    [showCurrentPageReport]="false"
+    [showFirstLastIcon]="false"
+    [pageLinkSize]="3"
+    (onPageChange)="onPrimePageChange($event)"
+  />
+</div>

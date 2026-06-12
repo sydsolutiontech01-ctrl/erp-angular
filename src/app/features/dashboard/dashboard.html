@@ -4,7 +4,10 @@
       <h2>Dashboard</h2>
       <p>Top-level operating metrics and work that needs attention.</p>
     </div>
-    <button class="primary-action" type="button">New Report</button>
+    <button class="primary-action" type="button" (click)="reportDialogOpen = true">
+      <span class="material-symbols-outlined" aria-hidden="true">add</span>
+      New Report
+    </button>
   </header>
 
   <div class="metric-grid">
@@ -31,4 +34,114 @@
       }
     </ul>
   </article>
+
+  <div class="insight-grid">
+    <article class="panel">
+      <div class="panel-heading">
+        <h3>Branch Sync Status</h3>
+        <span class="legend"><i></i>POS devices</span>
+      </div>
+      <ul class="work-list">
+        @for (device of syncDevices; track device.id) {
+          <li>
+            <div>
+              <strong>{{ device.device }}</strong>
+              <span>{{ device.branch }} / {{ device.lastSync }}</span>
+            </div>
+            <span class="status">{{ device.status }} · {{ device.pendingRecords }} pending</span>
+          </li>
+        }
+      </ul>
+    </article>
+
+    <article class="panel">
+      <h3>Recent Activity</h3>
+      <ul class="work-list">
+        @for (entry of recentActivity; track entry.action + entry.time) {
+          <li>
+            <div>
+              <strong>{{ entry.action }}</strong>
+              <span>{{ entry.actor }} · {{ entry.branch }}</span>
+            </div>
+            <span class="status">{{ entry.time }}</span>
+          </li>
+        }
+      </ul>
+    </article>
+  </div>
+
+  <div class="insight-grid">
+    <article class="panel trend-panel">
+      <div class="panel-heading">
+        <h3>Operations Trend</h3>
+        <span class="legend"><i></i>Active Orders</span>
+      </div>
+      <div class="bar-chart" aria-label="Operations trend bar chart">
+        <span style="--bar-height: 40%"></span>
+        <span style="--bar-height: 60%"></span>
+        <span style="--bar-height: 35%"></span>
+        <span style="--bar-height: 85%"></span>
+        <span class="active" style="--bar-height: 95%"></span>
+        <span style="--bar-height: 70%"></span>
+        <span style="--bar-height: 50%"></span>
+        <span style="--bar-height: 65%"></span>
+        <span style="--bar-height: 45%"></span>
+        <span style="--bar-height: 80%"></span>
+      </div>
+    </article>
+
+    <article class="score-panel">
+      <div>
+        <h3>Efficiency Score</h3>
+        <p>Based on latest supply chain audit.</p>
+      </div>
+      <div class="score-ring" aria-label="Efficiency score 85 percent">
+        <svg viewBox="0 0 160 160" aria-hidden="true">
+          <circle cx="80" cy="80" r="70"></circle>
+          <circle class="progress" cx="80" cy="80" r="70"></circle>
+        </svg>
+        <strong>85%</strong>
+      </div>
+      <button type="button">View Details</button>
+    </article>
+  </div>
+
+  <app-modal-dialog
+    [open]="reportDialogOpen"
+    title="New report"
+    description="Mock frontend report setup. No report will be generated yet."
+    confirmLabel="Create"
+    (closed)="reportDialogOpen = false"
+    (confirmed)="reportDialogOpen = false"
+  >
+    <form class="dialog-form">
+      <label>
+        <span>Report name</span>
+        <input type="text" value="Operations Summary" />
+      </label>
+      <div class="form-grid">
+        <label>
+          <span>Report type</span>
+          <select>
+            <option>Executive summary</option>
+            <option>Sales pipeline</option>
+            <option>Inventory movement</option>
+            <option>Finance snapshot</option>
+          </select>
+        </label>
+        <label>
+          <span>Period</span>
+          <select>
+            <option>Q2 2026</option>
+            <option>This month</option>
+            <option>This week</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        <span>Notes</span>
+        <textarea>Include metrics and current work queue items.</textarea>
+      </label>
+    </form>
+  </app-modal-dialog>
 </section>

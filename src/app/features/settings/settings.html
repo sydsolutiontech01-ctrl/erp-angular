@@ -1,0 +1,313 @@
+<section class="rbac-page">
+  <header class="rbac-header">
+    <div class="rbac-title">
+      <span class="material-symbols-outlined shield" aria-hidden="true">shield</span>
+      <div>
+        <p class="eyebrow">Settings</p>
+        <h2>Role-Based Access Control</h2>
+        <p>
+          Manage roles, permissions and access across your organization. Define granular control
+          for each user group to ensure data security.
+        </p>
+      </div>
+    </div>
+
+    <label class="branch-select">
+      <span>Branch</span>
+      <p-select
+        [options]="branchOptions"
+        [(ngModel)]="selectedBranch"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Branch"
+        (ngModelChange)="changeBranch($event)"
+      />
+    </label>
+  </header>
+
+  @if (notice) {
+    <p class="inline-notice">{{ notice }}</p>
+  }
+
+  <nav class="rbac-tabs" aria-label="RBAC sections">
+    @for (tab of tabs; track tab) {
+      <button
+        type="button"
+        [class.active]="activeTab === tab"
+        (click)="selectTab(tab)"
+      >
+        {{ tab }}
+      </button>
+    }
+  </nav>
+
+  @if (activeTab === 'Roles' || activeTab === 'Permissions') {
+    <article class="content-card rbac-workspace">
+      <section class="roles-pane" aria-label="Roles">
+        <div class="card-heading">
+          <div>
+            <span class="material-symbols-outlined" aria-hidden="true">group</span>
+            <h3>Roles</h3>
+          </div>
+          <button
+            class="primary-button compact"
+            type="button"
+            (click)="openMockDialog('Create role', 'Mock role creation form. No backend role will be created.', 'Create')"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">add</span>
+            Create
+          </button>
+        </div>
+
+        <div class="role-list">
+          @for (role of roles; track role.id) {
+            <button
+              class="role-item"
+              type="button"
+              [class.selected]="selectedRoleId === role.id"
+              (click)="selectRole(role.id)"
+            >
+              <span class="role-icon material-symbols-outlined" aria-hidden="true">{{ role.icon }}</span>
+              <span class="role-copy">
+                <strong>{{ role.name }}</strong>
+                <small>{{ role.description }}</small>
+              </span>
+              <span class="status-pill">{{ role.active ? 'Active' : 'Inactive' }}</span>
+              <span class="material-symbols-outlined edit-icon" aria-hidden="true">edit_square</span>
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="matrix-pane" aria-label="Permission matrix">
+        <div class="card-heading">
+          <div>
+            <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+            <h3>Permission Matrix <span>{{ selectedRole.name }}</span></h3>
+          </div>
+          <div class="action-group">
+            <button class="primary-button compact" type="button" (click)="savePermissions()">
+              <span class="material-symbols-outlined" aria-hidden="true">save</span>
+              Save
+            </button>
+            <button class="icon-action" type="button" aria-label="Refresh permissions" (click)="refreshPermissions()">
+              <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="permission-table">
+            <thead>
+              <tr>
+                <th>Module</th>
+                @for (action of actions; track action.id) {
+                  <th>{{ action.label }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (module of pagedPermissions; track module.id) {
+                <tr>
+                  <td>
+                    <span class="material-symbols-outlined module-icon" aria-hidden="true">{{ module.icon }}</span>
+                    <span>
+                      <strong>{{ module.name }}</strong>
+                      <small>{{ module.description }}</small>
+                    </span>
+                  </td>
+                  @for (action of actions; track action.id) {
+                    <td>
+                      <input
+                        class="matrix-checkbox"
+                        type="checkbox"
+                        [checked]="module.permissions[action.id]"
+                        (change)="togglePermission(module.id, action.id, $any($event.target).checked)"
+                        [attr.aria-label]="module.name + ' ' + action.label"
+                      />
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <app-pagination
+          [page]="pages.permissions"
+          [pageSize]="pageSize"
+          [totalItems]="selectedPermissions.length"
+          label="modules"
+          (pageChange)="setPage('permissions', $event)"
+        />
+      </section>
+    </article>
+  } @else if (activeTab === 'Users') {
+    <article class="content-card simple-card">
+      <div class="card-heading">
+        <div>
+          <span class="material-symbols-outlined" aria-hidden="true">manage_accounts</span>
+          <h3>User Assignments</h3>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="access-table">
+          <thead>
+            <tr><th>User</th><th>Role</th><th>Branch</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            @for (user of pagedUsers; track user.name) {
+              <tr><td>{{ user.name }}</td><td>{{ user.role }}</td><td>{{ user.branch }}</td><td><span class="active-dot">{{ user.status }}</span></td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-pagination
+        [page]="pages.users"
+        [pageSize]="pageSize"
+        [totalItems]="filteredUsers.length"
+        label="users"
+        (pageChange)="setPage('users', $event)"
+      />
+    </article>
+  } @else if (activeTab === 'Audit Logs') {
+    <article class="content-card simple-card">
+      <div class="card-heading">
+        <div>
+          <span class="material-symbols-outlined" aria-hidden="true">history</span>
+          <h3>Audit Logs</h3>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th>Action</th>
+              <th>Actor</th>
+              <th>Branch</th>
+              <th>Target</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (entry of pagedAuditLogs; track entry.action + entry.time) {
+              <tr>
+                <td>
+                  <span class="audit-action">
+                    <span class="material-symbols-outlined" aria-hidden="true">task_alt</span>
+                    <strong>{{ entry.action }}</strong>
+                  </span>
+                </td>
+                <td>{{ entry.actor }}</td>
+                <td>{{ entry.branch }}</td>
+                <td><span class="audit-target">{{ entry.target }}</span></td>
+                <td>{{ entry.time }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-pagination
+        [page]="pages.audit"
+        [pageSize]="pageSize"
+        [totalItems]="filteredAuditLogs.length"
+        label="logs"
+        (pageChange)="setPage('audit', $event)"
+      />
+    </article>
+  }
+
+  @if (activeTab === 'Roles' || activeTab === 'Branch Access') {
+    <article class="content-card access-card">
+      <div class="card-heading">
+        <div>
+          <span class="material-symbols-outlined" aria-hidden="true">store</span>
+          <h3>Branch Access / User Assignment</h3>
+        </div>
+        <button
+          class="primary-button compact"
+          type="button"
+          (click)="openMockDialog('Add branch access', 'Mock branch access form. No backend assignment will be created.', 'Add Access')"
+        >
+          <span class="material-symbols-outlined" aria-hidden="true">add_business</span>
+          Add Access
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="access-table">
+          <thead>
+            <tr>
+              <th>Branch</th>
+              <th>Description</th>
+              <th>Allowed Roles</th>
+              <th>Assigned Users</th>
+              <th>Status</th>
+              <th class="align-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (access of pagedBranchAccess; track access.branch) {
+              <tr>
+                <td><strong>{{ access.branch }}</strong></td>
+                <td>{{ access.description }}</td>
+                <td>
+                  <div class="role-chips">
+                    @for (role of access.roles; track role) {
+                      <span [class.highlight]="role === selectedRole.name">{{ role }}</span>
+                    }
+                  </div>
+                </td>
+                <td><strong>{{ access.assignedUsers }} Users</strong></td>
+                <td><span class="active-dot">{{ access.active ? 'Active' : 'Inactive' }}</span></td>
+                <td class="align-end row-actions">
+                  <button
+                    type="button"
+                    aria-label="Edit branch access"
+                    (click)="openMockDialog('Edit branch access', 'Mock edit action for ' + access.branch + '. No backend assignment will be changed.')"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Delete branch access"
+                    (click)="openMockDialog('Delete branch access', 'Mock delete action for ' + access.branch + '. No backend assignment will be removed.', 'Delete')"
+                  >
+                    <span class="material-symbols-outlined" aria-hidden="true">delete</span>
+                  </button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <app-pagination
+        [page]="pages.branches"
+        [pageSize]="pageSize"
+        [totalItems]="filteredBranchAccess.length"
+        label="branches"
+        (pageChange)="setPage('branches', $event)"
+      />
+    </article>
+  }
+
+  <app-modal-dialog
+    [open]="dialogOpen"
+    [title]="dialogTitle"
+    [description]="dialogDescription"
+    [confirmLabel]="dialogConfirmLabel"
+    (closed)="closeDialog()"
+    (confirmed)="closeDialog()"
+  >
+    <form class="dialog-form">
+      <label>
+        <span>Selected branch</span>
+        <input type="text" [value]="selectedBranch" readonly />
+      </label>
+      <label>
+        <span>Selected role</span>
+        <input type="text" [value]="selectedRole.name" readonly />
+      </label>
+      <p>Frontend-only mock data is used. Refreshing the page resets local changes.</p>
+    </form>
+  </app-modal-dialog>
+</section>

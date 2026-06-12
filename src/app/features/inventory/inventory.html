@@ -1,33 +1,193 @@
-<section class="page">
-  <header class="page-header">
+<section class="inventory-page">
+  <header class="inventory-header">
     <div>
       <h2>Inventory</h2>
       <p>Stock levels, locations, reorder points, and movement history.</p>
     </div>
-    <button class="primary-action" type="button">Adjust Stock</button>
+
+    <div class="header-actions">
+      <button class="primary-action" type="button" (click)="openCreateDialog()">Adjust Stock</button>
+    </div>
   </header>
 
-  <article class="table-panel">
-    <h3>Current Stock</h3>
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>SKU</th>
-          <th>Item</th>
-          <th>Location</th>
-          <th>Qty</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of stock; track item.sku) {
+  <div class="filter-bar">
+    <label class="search-field">
+      <p-autocomplete
+        [(ngModel)]="searchTerm"
+        [suggestions]="searchSuggestions"
+        [forceSelection]="false"
+        placeholder="Search inventory..."
+        (completeMethod)="completeSearch($event)"
+        (ngModelChange)="updateSearch($event)"
+      />
+    </label>
+
+    <label>
+      <p-select
+        [options]="branchOptions"
+        [(ngModel)]="selectedBranch"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Branch"
+        (ngModelChange)="updateBranch($event)"
+      />
+    </label>
+
+    <label>
+      <p-select
+        [options]="locationOptions"
+        [(ngModel)]="selectedLocation"
+        placeholder="Location"
+        (ngModelChange)="updateLocation($event)"
+      />
+    </label>
+
+    <label>
+      <p-select
+        [options]="categoryOptions"
+        [(ngModel)]="selectedCategory"
+        placeholder="Category"
+        (ngModelChange)="updateCategory($event)"
+      />
+    </label>
+
+    @if (hasActiveControls) {
+      <button type="button" (click)="clearFilters()">Clear Filters</button>
+    }
+  </div>
+
+  <article class="stock-card">
+    <div class="card-heading">
+      <h3>Current Stock</h3>
+      <span>{{ filteredStock.length }} matching items</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
           <tr>
-            <td>{{ item.sku }}</td>
-            <td>{{ item.item }}</td>
-            <td>{{ item.location }}</td>
-            <td>{{ item.qty }}</td>
+            <th>
+              <button type="button" [class.active]="sortField === 'sku'" (click)="sortBy('sku')">
+                SKU <span aria-hidden="true">{{ sortField === 'sku' && sortDirection === 'desc' ? '▼' : '▲' }}</span>
+              </button>
+            </th>
+            <th>
+              <button type="button" [class.active]="sortField === 'item'" (click)="sortBy('item')">
+                Item <span aria-hidden="true">{{ sortField === 'item' && sortDirection === 'desc' ? '▼' : '▲' }}</span>
+              </button>
+            </th>
+            <th>
+              <button type="button" [class.active]="sortField === 'location'" (click)="sortBy('location')">
+                Location <span aria-hidden="true">{{ sortField === 'location' && sortDirection === 'desc' ? '▼' : '▲' }}</span>
+              </button>
+            </th>
+            <th>
+              <button type="button" [class.active]="sortField === 'qty'" (click)="sortBy('qty')">
+                Qty <span aria-hidden="true">{{ sortField === 'qty' && sortDirection === 'desc' ? '▼' : '▲' }}</span>
+              </button>
+            </th>
+            <th>Unit Cost</th>
+            <th>
+              <button type="button" [class.active]="sortField === 'status'" (click)="sortBy('status')">
+                Status <span aria-hidden="true">{{ sortField === 'status' && sortDirection === 'desc' ? '▼' : '▲' }}</span>
+              </button>
+            </th>
+            <th class="align-end">Actions</th>
           </tr>
-        }
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          @for (item of pagedStock; track item.sku) {
+            <tr>
+              <td class="sku">{{ item.sku }}</td>
+              <td>
+                <span class="stacked-cell">
+                  <strong>{{ item.item }}</strong>
+                  <small>{{ item.category }} - {{ item.branch }}</small>
+                </span>
+              </td>
+              <td class="mono">{{ item.location }}</td>
+              <td>
+                <span class="stacked-cell">
+                  <strong>{{ formatNumber(item.qty) }}</strong>
+                  <small>Reorder {{ formatNumber(item.reorderPoint) }}</small>
+                </span>
+              </td>
+              <td>{{ formatCurrency(item.unitCost) }}</td>
+              <td>
+                <span class="stacked-cell">
+                  <span class="stock-status" [class.low]="item.status === 'Low Stock'" [class.critical]="item.status === 'Critical'">
+                    {{ item.status }}
+                  </span>
+                  <small>{{ item.lastMovement }}</small>
+                </span>
+              </td>
+              <td class="align-end">
+                <div class="row-actions">
+                  <button type="button" (click)="openRowDialog('View', item)">View</button>
+                  <button type="button" (click)="openRowDialog('Edit', item)">Edit</button>
+                  <button class="danger-action" type="button" (click)="openRowDialog('Delete', item)">Delete</button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td class="empty-cell" colspan="7">No inventory items match the current filters.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <app-pagination
+      [page]="currentPage"
+      [pageSize]="pageSize"
+      [totalItems]="filteredStock.length"
+      label="items"
+      (pageChange)="currentPage = $event"
+    />
   </article>
+
+  <app-modal-dialog
+    [open]="dialogOpen"
+    [title]="dialogTitle"
+    [description]="dialogDescription"
+    [confirmLabel]="dialogConfirmLabel"
+    (closed)="closeDialog()"
+    (confirmed)="closeDialog()"
+  >
+    <form class="dialog-form">
+      <div class="form-grid">
+        <label>
+          <span>SKU</span>
+          <input type="text" [value]="selectedItem ? selectedItem.sku : ''" />
+        </label>
+        <label>
+          <span>Location</span>
+          <input type="text" [value]="selectedItem ? selectedItem.location : 'WH-A1'" />
+        </label>
+      </div>
+      <label>
+        <span>Item</span>
+        <input type="text" [value]="selectedItem ? selectedItem.item : ''" />
+      </label>
+      <div class="form-grid">
+        <label>
+          <span>Quantity</span>
+          <input type="text" [value]="selectedItem ? formatNumber(selectedItem.qty) : ''" />
+        </label>
+        <label>
+          <span>Adjustment type</span>
+          <select>
+            <option>Cycle count</option>
+            <option>Received stock</option>
+            <option>Damaged stock</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        <span>Reason</span>
+        <textarea>Frontend-only stock adjustment. Saving closes this dialog without changing table data.</textarea>
+      </label>
+    </form>
+  </app-modal-dialog>
 </section>

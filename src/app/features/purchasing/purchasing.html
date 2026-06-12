@@ -4,30 +4,61 @@
       <h2>Purchasing</h2>
       <p>Purchase requests, vendor orders, receipts, and approvals.</p>
     </div>
-    <button class="primary-action" type="button">New Purchase Order</button>
+    <button class="primary-action" type="button" (click)="openCreateDialog()">New Purchase Order</button>
   </header>
 
-  <article class="table-panel">
-    <h3>Purchase Orders</h3>
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>PO</th>
-          <th>Vendor</th>
-          <th>Total</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of requests; track item.po) {
-          <tr>
-            <td>{{ item.po }}</td>
-            <td>{{ item.vendor }}</td>
-            <td>{{ item.total }}</td>
-            <td><span class="status">{{ item.status }}</span></td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  </article>
+  <app-data-table
+    title="Purchase Orders"
+    [columns]="requestColumns"
+    [rows]="requests"
+    rowLabelField="po"
+    (actionSelected)="openRowDialog($event)"
+  />
+
+  <app-data-table
+    title="Suppliers"
+    [columns]="supplierColumns"
+    [rows]="suppliers"
+    rowLabelField="supplier"
+    (actionSelected)="openRowDialog($event)"
+  />
+
+  <app-modal-dialog
+    [open]="dialogOpen"
+    [title]="dialogTitle"
+    [description]="dialogDescription"
+    [confirmLabel]="dialogConfirmLabel"
+    (closed)="closeDialog()"
+    (confirmed)="closeDialog()"
+  >
+    <form class="dialog-form">
+      <div class="form-grid">
+        <label>
+          <span>PO</span>
+          <input type="text" [value]="selectedRow ? selectedRow['po'] : 'PO-7784'" />
+        </label>
+        <label>
+          <span>Status</span>
+          <select [value]="selectedRow ? selectedRow['status'] : 'Draft'">
+            <option>Draft</option>
+            <option>Needs approval</option>
+            <option>Sent</option>
+            <option>Receiving</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        <span>Vendor</span>
+        <input type="text" [value]="selectedRow ? selectedRow['vendor'] : ''" />
+      </label>
+      <label>
+        <span>Total</span>
+        <input type="text" [value]="selectedRow ? selectedRow['total'] : ''" />
+      </label>
+      <label>
+        <span>Approval notes</span>
+        <textarea>Frontend-only purchase order details. Saving closes this dialog without changing table data.</textarea>
+      </label>
+    </form>
+  </app-modal-dialog>
 </section>

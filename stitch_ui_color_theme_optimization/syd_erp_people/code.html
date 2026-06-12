@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-slate-50" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>People - SYD ERP</title>
+<!-- Tailwind CSS CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter for that clean industrial look -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style data-purpose="typography">
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+<style data-purpose="custom-layout">
+    .sidebar-active-indicator {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: #f97316; /* Tailwind orange-500 */
+    }
+  </style>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              primary: '#f97316', // Orange
+              dark: '#111827',    // Dark Navy/Black
+              muted: '#6b7280',   // Gray
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="h-full flex overflow-hidden">
+<!-- BEGIN: LeftSidebar -->
+<aside class="w-64 bg-[#1a1c1e] text-white flex flex-col flex-shrink-0" data-purpose="main-sidebar">
+<!-- Logo Section -->
+<div class="p-6 flex items-center space-x-3">
+<div class="w-10 h-10 bg-brand-primary rounded flex items-center justify-center font-bold text-xl text-white">E</div>
+<div>
+<h1 class="text-sm font-bold leading-none">ERP Core</h1>
+<p class="text-[10px] text-brand-primary uppercase tracking-wider font-semibold">Operations</p>
+</div>
+</div>
+<!-- Navigation -->
+<nav class="mt-4 flex-1 space-y-1 px-3">
+<a class="group flex items-center px-3 py-2 text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800 rounded-md" href="#">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Dashboard
+      </a>
+<a class="group flex items-center px-3 py-2 text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800 rounded-md" href="#">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Sales
+      </a>
+<a class="group flex items-center px-3 py-2 text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800 rounded-md" href="#">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Inventory
+      </a>
+<a class="group flex items-center px-3 py-2 text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800 rounded-md" href="#">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Purchasing
+      </a>
+<a class="group flex items-center px-3 py-2 text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800 rounded-md" href="#">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Finance
+      </a>
+<a class="relative group flex items-center px-3 py-2 text-sm font-medium text-white bg-gray-800 rounded-md" href="#">
+<div class="sidebar-active-indicator"></div>
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        People
+      </a>
+<a class="group flex items-center px-3 py-2 text-sm font-medium text-gray-400 hover:text-white hover:bg-gray-800 rounded-md" href="#">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Settings
+      </a>
+</nav>
+<!-- Support Help Card -->
+<div class="p-4 mt-auto">
+<div class="bg-gray-800/50 p-4 rounded-lg border border-gray-700">
+<p class="text-[10px] text-gray-500 uppercase font-bold tracking-widest mb-2">Support</p>
+<button class="flex items-center text-sm font-medium text-white hover:text-brand-primary transition-colors">
+<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.443 1.103m-2.457 2.233H12m0 0h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          Need assistance?
+        </button>
+</div>
+</div>
+</aside>
+<!-- END: LeftSidebar -->
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- BEGIN: TopHeader -->
+<header class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-8 flex-shrink-0" data-purpose="main-header">
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-brand-primary uppercase tracking-widest">Workspace</span>
+<h2 class="text-xl font-bold text-slate-900 leading-tight">SYD ERP</h2>
+</div>
+<div class="flex items-center space-x-4">
+<!-- Filter Controls -->
+<div class="flex space-x-2 mr-4">
+<div class="border border-gray-300 rounded px-3 py-1 text-xs font-semibold text-gray-700 bg-white">
+            Branch: <span class="text-gray-900 ml-1">Main</span>
+</div>
+<div class="border border-gray-300 rounded px-3 py-1 text-xs font-semibold text-gray-700 bg-white">
+            Period: <span class="text-gray-900 ml-1">Q2 2026</span>
+</div>
+</div>
+<!-- Notification Bell -->
+<button class="text-gray-400 hover:text-gray-600 transition-colors">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<!-- User Profile -->
+<div class="flex items-center space-x-3 border-l pl-4 border-gray-200">
+<img alt="User Avatar" class="h-8 w-8 rounded-md object-cover border border-gray-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG2woM_-dU5Y9CLEaQQuLbrx3WghxxdKXfukB1l1Elz9ZkBkBkWPv6UAvATleizOw2sPQebEm5jluuXJmNYhK5MgeJrn8OK5ZvuryVKxnXOBl92vc_Ka62RXredZdDFwSMYWfmAlEZrgexbAy_WVGyZzuA-7ZPILP0uFrDSHbjB_FbvwpqhnNO1jZvXRKK9C7lF2f00vW_oYGfsr_u8V9pv_fHL8ByWzhOr4SxyHN0QjijHxANbs23ioR9_dBSe_Alm9XxgMf43nA"/>
+<span class="text-sm font-bold text-slate-900">Ari Santos</span>
+<button class="text-sm font-bold text-red-600 hover:text-red-700 transition-colors ml-4 uppercase tracking-tight">Logout</button>
+</div>
+</div>
+</header>
+<!-- END: TopHeader -->
+<!-- Main Scrollable Area -->
+<main class="flex-1 overflow-y-auto p-8" data-purpose="content-area">
+<!-- BEGIN: PageHeader -->
+<div class="flex justify-between items-end mb-8" data-purpose="page-title-section">
+<div>
+<h1 class="text-3xl font-bold text-slate-900">People</h1>
+<p class="text-slate-500 mt-1">Employees, roles, shifts, attendance, and staffing needs.</p>
+</div>
+<button class="bg-brand-primary hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-lg flex items-center shadow-md transition-all">
+<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          Add Employee
+        </button>
+</div>
+<!-- END: PageHeader -->
+<!-- BEGIN: TeamDirectoryTable -->
+<section class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm" data-purpose="team-directory-container">
+<div class="p-5 border-b border-gray-200 bg-gray-50/50">
+<h3 class="text-sm font-bold text-slate-700">Team Directory</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="min-w-full divide-y divide-gray-200" id="team-directory">
+<thead class="bg-white">
+<tr>
+<th class="px-6 py-3 text-left text-[10px] font-bold text-brand-primary uppercase tracking-widest" scope="col">Name</th>
+<th class="px-6 py-3 text-left text-[10px] font-bold text-brand-primary uppercase tracking-widest" scope="col">Role</th>
+<th class="px-6 py-3 text-left text-[10px] font-bold text-brand-primary uppercase tracking-widest" scope="col">Status</th>
+<th class="px-6 py-3 text-right text-[10px] font-bold text-brand-primary uppercase tracking-widest" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="bg-white divide-y divide-gray-100">
+<!-- Employee Row 1 -->
+<tr class="hover:bg-gray-50/80 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm font-medium text-slate-900">Ari Santos</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 font-medium">Warehouse Lead</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-700">
+                    On shift
+                  </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+<button class="px-3 py-1 border border-gray-300 rounded text-xs font-bold text-slate-700 hover:bg-gray-100 transition-all">View</button>
+<button class="px-3 py-1 border border-orange-200 rounded text-xs font-bold text-orange-600 hover:bg-orange-50 transition-all">Edit</button>
+<button class="px-3 py-1 border border-red-200 rounded text-xs font-bold text-red-600 hover:bg-red-50 transition-all">Delete</button>
+</td>
+</tr>
+<!-- Employee Row 2 -->
+<tr class="hover:bg-gray-50/80 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm font-medium text-slate-900">Mina Cruz</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 font-medium">AR Specialist</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-700">
+                    Remote
+                  </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+<button class="px-3 py-1 border border-gray-300 rounded text-xs font-bold text-slate-700 hover:bg-gray-100 transition-all">View</button>
+<button class="px-3 py-1 border border-orange-200 rounded text-xs font-bold text-orange-600 hover:bg-orange-50 transition-all">Edit</button>
+<button class="px-3 py-1 border border-red-200 rounded text-xs font-bold text-red-600 hover:bg-red-50 transition-all">Delete</button>
+</td>
+</tr>
+<!-- Employee Row 3 -->
+<tr class="hover:bg-gray-50/80 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm font-medium text-slate-900">Leo Reyes</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-600 font-medium">Production Planner</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-orange-100 text-orange-700">
+                    On shift
+                  </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+<button class="px-3 py-1 border border-gray-300 rounded text-xs font-bold text-slate-700 hover:bg-gray-100 transition-all">View</button>
+<button class="px-3 py-1 border border-orange-200 rounded text-xs font-bold text-orange-600 hover:bg-orange-50 transition-all">Edit</button>
+<button class="px-3 py-1 border border-red-200 rounded text-xs font-bold text-red-600 hover:bg-red-50 transition-all">Delete</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer/Pagination Simulation -->
+<div class="p-4 bg-gray-50/50 border-t border-gray-200 flex justify-between items-center text-xs text-slate-500">
+<span>Showing 3 of 246 employees</span>
+<div class="flex space-x-2">
+<button class="px-2 py-1 border border-gray-300 rounded bg-white hover:bg-gray-100 transition-colors" disabled="">Previous</button>
+<button class="px-2 py-1 border border-gray-300 rounded bg-white hover:bg-gray-100 transition-colors">Next</button>
+</div>
+</div>
+</section>
+<!-- END: TeamDirectoryTable -->
+</main>
+</div>
+</body></html>

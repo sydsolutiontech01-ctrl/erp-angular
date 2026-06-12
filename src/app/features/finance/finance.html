@@ -4,28 +4,58 @@
       <h2>Finance</h2>
       <p>Receivables, payables, cash position, and period close tasks.</p>
     </div>
-    <button class="primary-action" type="button">Record Payment</button>
+    <button class="primary-action" type="button" (click)="openCreateDialog()">Record Payment</button>
   </header>
 
-  <article class="table-panel">
-    <h3>Account Snapshot</h3>
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>Account</th>
-          <th>Current</th>
-          <th>Overdue</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of accounts; track item.account) {
-          <tr>
-            <td>{{ item.account }}</td>
-            <td>{{ item.current }}</td>
-            <td>{{ item.overdue }}</td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  </article>
+  <app-data-table
+    title="Account Snapshot"
+    [columns]="accountColumns"
+    [rows]="accounts"
+    rowLabelField="account"
+    (actionSelected)="openRowDialog($event)"
+  />
+
+  <app-modal-dialog
+    [open]="dialogOpen"
+    [title]="dialogTitle"
+    [description]="dialogDescription"
+    [confirmLabel]="dialogConfirmLabel"
+    (closed)="closeDialog()"
+    (confirmed)="closeDialog()"
+  >
+    <form class="dialog-form">
+      <label>
+        <span>Account</span>
+        <input type="text" [value]="selectedRow ? selectedRow['account'] : 'Accounts Receivable'" />
+      </label>
+      <div class="form-grid">
+        <label>
+          <span>Current</span>
+          <input type="text" [value]="selectedRow ? selectedRow['current'] : ''" />
+        </label>
+        <label>
+          <span>Overdue</span>
+          <input type="text" [value]="selectedRow ? selectedRow['overdue'] : ''" />
+        </label>
+      </div>
+      <div class="form-grid">
+        <label>
+          <span>Payment amount</span>
+          <input type="text" value="$0" />
+        </label>
+        <label>
+          <span>Method</span>
+          <select>
+            <option>Bank transfer</option>
+            <option>Check</option>
+            <option>Card</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        <span>Memo</span>
+        <textarea>Frontend-only finance entry. Saving closes this dialog without changing table data.</textarea>
+      </label>
+    </form>
+  </app-modal-dialog>
 </section>

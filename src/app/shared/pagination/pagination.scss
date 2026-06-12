@@ -1,0 +1,50 @@
+:host {
+  display: block;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--color-outline-variant);
+  padding: 8px 14px;
+  background: #ffffff;
+}
+
+.pagination p {
+  margin: 0;
+  color: var(--color-secondary);
+  font-size: 0.72rem;
+}
+
+.pagination strong {
+  color: var(--color-on-surface);
+}
+
+:host ::ng-deep .p-paginator {
+  gap: 4px;
+  padding: 0;
+  background: transparent;
+}
+
+:host ::ng-deep .p-paginator .p-paginator-page,
+:host ::ng-deep .p-paginator .p-paginator-prev,
+:host ::ng-deep .p-paginator .p-paginator-next {
+  min-width: 28px;
+  height: 28px;
+  color: var(--color-secondary);
+}
+
+:host ::ng-deep .p-paginator .p-paginator-page.p-paginator-page-selected {
+  background: rgba(153, 71, 0, 0.08);
+  color: var(--color-primary);
+}
+
+@media (max-width: 680px) {
+  .pagination {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+}

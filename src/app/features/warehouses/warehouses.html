@@ -1,0 +1,73 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h2>Warehouses</h2>
+      <p>Main Warehouse, Warehouse B, Warehouse C, branch stock, and frontend-only transfer workflows.</p>
+    </div>
+    <button class="primary-action" type="button" (click)="openCreateDialog()">
+      <span class="material-symbols-outlined" aria-hidden="true">swap_horiz</span>
+      New Transfer
+    </button>
+  </header>
+
+  <app-data-table
+    title="Warehouse Locations"
+    [columns]="warehouseColumns"
+    [rows]="warehouses"
+    rowLabelField="warehouse"
+    (actionSelected)="openRowDialog($event)"
+  />
+
+  <app-data-table
+    title="Stock Transfers"
+    [columns]="transferColumns"
+    [rows]="transfers"
+    rowLabelField="transfer"
+    (actionSelected)="openRowDialog($event)"
+  />
+
+  <app-data-table
+    title="Warehouse Stock"
+    [columns]="stockColumns"
+    [rows]="warehouseStock"
+    rowLabelField="sku"
+    (actionSelected)="openRowDialog($event)"
+  />
+
+  <app-modal-dialog
+    [open]="dialogOpen"
+    [title]="dialogTitle"
+    description="Mock transfer workflow with draft, pending, completed, and cancelled statuses."
+    confirmLabel="Save"
+    (closed)="closeDialog()"
+    (confirmed)="closeDialog()"
+  >
+    <form class="dialog-form">
+      <div class="form-grid">
+        <label>
+          <span>From</span>
+          <input type="text" [value]="selectedRow ? selectedRow['from'] ?? selectedRow['warehouse'] : 'Main Warehouse'" />
+        </label>
+        <label>
+          <span>To</span>
+          <input type="text" [value]="selectedRow ? selectedRow['to'] ?? 'Warehouse B' : 'Warehouse B'" />
+        </label>
+      </div>
+      <div class="form-grid">
+        <label>
+          <span>SKU</span>
+          <input type="text" [value]="selectedRow ? selectedRow['sku'] ?? 'RAW-AL-22' : 'RAW-AL-22'" />
+        </label>
+        <label>
+          <span>Status</span>
+          <select [value]="selectedRow ? selectedRow['status'] : 'Draft'">
+            <option>Draft</option>
+            <option>Pending</option>
+            <option>Completed</option>
+            <option>Cancelled</option>
+          </select>
+        </label>
+      </div>
+    </form>
+  </app-modal-dialog>
+</section>

@@ -1,0 +1,127 @@
+<div class="table-shell">
+  <div class="table-toolbar" aria-label="Table controls">
+    <label class="table-search">
+      <p-autocomplete
+        [(ngModel)]="searchTerm"
+        [suggestions]="searchSuggestions"
+        [forceSelection]="false"
+        placeholder="Search table..."
+        (completeMethod)="completeSearch($event)"
+        (ngModelChange)="updateSearch($event)"
+      />
+    </label>
+
+    @if (hasBranchFilter) {
+      <label class="table-filter">
+        <p-select
+          [options]="branchOptions"
+          [(ngModel)]="selectedBranch"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Branch"
+          (ngModelChange)="updateBranch($event)"
+        />
+      </label>
+    }
+
+    <label class="table-filter">
+      <p-select
+        [options]="filterFieldOptions"
+        [(ngModel)]="filterField"
+        optionLabel="label"
+        optionValue="value"
+        placeholder="Filter by"
+        (ngModelChange)="updateFilterField($event)"
+      />
+    </label>
+
+    @if (filterField) {
+      <label class="table-filter">
+        <p-select
+          [options]="filterValueOptions"
+          [(ngModel)]="filterValue"
+          optionLabel="label"
+          optionValue="value"
+          placeholder="Value"
+          (ngModelChange)="updateFilterValue($event)"
+        />
+      </label>
+    }
+
+    @if (hasActiveControls) {
+      <button class="clear-filters" type="button" (click)="clearControls()">Clear</button>
+    }
+  </div>
+
+  <article class="table-panel">
+    @if (title) {
+      <h3>{{ title }}</h3>
+    }
+
+  <div class="table-scroll">
+    <table class="data-table">
+      <thead>
+        <tr>
+          @for (column of columns; track column.field) {
+            <th [class.align-end]="column.align === 'end'">
+              <button type="button" [class.active]="sortField === column.field" (click)="sortBy(column.field)">
+                {{ column.header }}
+                <span aria-hidden="true">{{ sortArrow(column.field) }}</span>
+              </button>
+            </th>
+          }
+          @if (actions.length > 0) {
+            <th class="actions-heading">Actions</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @if (filteredRows.length === 0) {
+          <tr>
+            <td class="empty-cell" [attr.colspan]="columns.length + (actions.length > 0 ? 1 : 0)">
+              {{ emptyMessage }}
+            </td>
+          </tr>
+        } @else {
+          @for (row of pagedRows; track rowLabel(row)) {
+            <tr>
+              @for (column of columns; track column.field) {
+                <td [class.align-end]="column.align === 'end'">
+                  @if (column.badge) {
+                    <span class="status">{{ row[column.field] }}</span>
+                  } @else {
+                    {{ row[column.field] }}
+                  }
+                </td>
+              }
+              @if (actions.length > 0) {
+                <td>
+                  <div class="row-actions" [attr.aria-label]="'Actions for ' + rowLabel(row)">
+                    @for (action of actions; track action.value) {
+                      <button
+                        type="button"
+                        [class.danger-action]="action.destructive"
+                        (click)="actionSelected.emit({ action, row })"
+                      >
+                        {{ action.label }}
+                      </button>
+                    }
+                  </div>
+                </td>
+              }
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <app-pagination
+    [page]="page"
+    [pageSize]="pageSize"
+    [totalItems]="filteredRows.length"
+    label="records"
+    (pageChange)="page = $event"
+  />
+  </article>
+</div>

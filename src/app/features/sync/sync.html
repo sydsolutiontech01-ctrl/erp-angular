@@ -1,0 +1,40 @@
+<section class="page">
+  <header class="page-header">
+    <div>
+      <h2>POS Sync Monitoring</h2>
+      <p>Android POS branch sync status, pending records, and retry visibility for frontend operations.</p>
+    </div>
+    <button class="primary-action" type="button" (click)="dialogOpen = true">
+      <span class="material-symbols-outlined" aria-hidden="true">sync</span>
+      Retry Sync
+    </button>
+  </header>
+
+  <app-data-table
+    title="Branch Devices"
+    [columns]="syncColumns"
+    [rows]="devices"
+    rowLabelField="device"
+    (actionSelected)="openRowDialog($event)"
+  />
+
+  <app-modal-dialog
+    [open]="dialogOpen"
+    title="Sync action"
+    description="Frontend-only sync action. The backend queue is not connected yet."
+    confirmLabel="Retry"
+    (closed)="closeDialog()"
+    (confirmed)="closeDialog()"
+  >
+    <form class="dialog-form">
+      <label>
+        <span>Device</span>
+        <input type="text" [value]="selectedRow ? selectedRow['device'] : 'All POS devices'" />
+      </label>
+      <label>
+        <span>Message</span>
+        <textarea>{{ selectedRow ? selectedRow['message'] : 'Queue retry for all branches.' }}</textarea>
+      </label>
+    </form>
+  </app-modal-dialog>
+</section>

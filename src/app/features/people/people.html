@@ -4,28 +4,52 @@
       <h2>People</h2>
       <p>Employees, roles, shifts, attendance, and staffing needs.</p>
     </div>
-    <button class="primary-action" type="button">Add Employee</button>
+    <button class="primary-action" type="button" (click)="openCreateDialog()">Add Employee</button>
   </header>
 
-  <article class="table-panel">
-    <h3>Team Directory</h3>
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Role</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (item of team; track item.name) {
-          <tr>
-            <td>{{ item.name }}</td>
-            <td>{{ item.role }}</td>
-            <td><span class="status">{{ item.status }}</span></td>
-          </tr>
-        }
-      </tbody>
-    </table>
-  </article>
+  <app-data-table
+    title="Team Directory"
+    [columns]="teamColumns"
+    [rows]="team"
+    rowLabelField="name"
+    (actionSelected)="openRowDialog($event)"
+  />
+
+  <app-modal-dialog
+    [open]="dialogOpen"
+    [title]="dialogTitle"
+    [description]="dialogDescription"
+    [confirmLabel]="dialogConfirmLabel"
+    (closed)="closeDialog()"
+    (confirmed)="closeDialog()"
+  >
+    <form class="dialog-form">
+      <label>
+        <span>Name</span>
+        <input type="text" [value]="selectedRow ? selectedRow['name'] : ''" />
+      </label>
+      <div class="form-grid">
+        <label>
+          <span>Role</span>
+          <input type="text" [value]="selectedRow ? selectedRow['role'] : ''" />
+        </label>
+        <label>
+          <span>Status</span>
+          <select [value]="selectedRow ? selectedRow['status'] : 'On shift'">
+            <option>On shift</option>
+            <option>Remote</option>
+            <option>Off shift</option>
+          </select>
+        </label>
+      </div>
+      <label>
+        <span>Email</span>
+        <input type="email" value="employee@syd-erp.local" />
+      </label>
+      <label>
+        <span>Notes</span>
+        <textarea>Frontend-only employee details. Saving closes this dialog without changing table data.</textarea>
+      </label>
+    </form>
+  </app-modal-dialog>
 </section>

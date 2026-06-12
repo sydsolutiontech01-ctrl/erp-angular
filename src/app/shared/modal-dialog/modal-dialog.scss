@@ -1,0 +1,111 @@
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(26, 28, 30, 0.55);
+}
+
+.dialog {
+  width: min(560px, 100%);
+  max-height: min(720px, calc(100dvh - 40px));
+  overflow: auto;
+  border: 1px solid rgba(139, 114, 100, 0.3);
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 24px 80px rgba(26, 28, 30, 0.28);
+}
+
+.dialog-header,
+.dialog-actions {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px;
+}
+
+.dialog-header {
+  border-bottom: 1px solid var(--color-surface-container);
+}
+
+.dialog-header h2 {
+  margin: 0;
+  color: var(--color-on-surface);
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+}
+
+.dialog-header p {
+  margin: 6px 0 0;
+  color: var(--color-secondary);
+  line-height: 1.5;
+}
+
+.dialog-body {
+  padding: 18px;
+  color: #111111;
+}
+
+.dialog-actions {
+  align-items: center;
+  justify-content: flex-end;
+  border-top: 1px solid var(--color-surface-container);
+  background: var(--color-surface-container-low);
+}
+
+button {
+  cursor: pointer;
+}
+
+.icon-button {
+  display: grid;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--color-primary);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.secondary-button,
+.confirm-button {
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-weight: 700;
+}
+
+.secondary-button {
+  border: 1px solid var(--color-outline-variant);
+  background: #ffffff;
+  color: var(--color-primary);
+}
+
+.confirm-button {
+  border: 1px solid var(--color-primary-container);
+  background: var(--color-primary-container);
+  color: #ffffff;
+}
+
+.confirm-button.destructive {
+  border-color: #b91c1c;
+  background: #b91c1c;
+}
+
+@media (max-width: 520px) {
+  .dialog-actions {
+    align-items: stretch;
+    flex-direction: column-reverse;
+  }
+
+  .secondary-button,
+  .confirm-button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+
+<html class="h-full bg-slate-50" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SYD ERP Settings - Industrial Precision</title>
+<!-- Tailwind CSS v3 CDN with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-typography">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+  </style>
+<style data-purpose="sidebar-layout">
+    .sidebar-active {
+      background: rgba(255, 255, 255, 0.1);
+      border-left: 4px solid #f97316;
+    }
+    .sidebar-transition {
+      transition: all 0.2s ease-in-out;
+    }
+  </style>
+<style data-purpose="form-elements">
+    .settings-card {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    }
+    .orange-accent {
+      border-left: 4px solid #f97316;
+    }
+    input[type="text"], input[type="email"], select {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 0.625rem 0.75rem;
+      width: 100%;
+      font-size: 0.875rem;
+    }
+    input[type="text"]:focus, input[type="email"]:focus, select:focus {
+      outline: none;
+      border-color: #f97316;
+      ring-color: #f97316;
+    }
+  </style>
+</head>
+<body class="h-full flex overflow-hidden">
+<!-- BEGIN: Sidebar Navigation -->
+<aside class="w-64 bg-[#1a1c1e] text-slate-300 flex flex-col shrink-0">
+<!-- Brand Identity -->
+<div class="p-6 flex items-center space-x-3 border-b border-white/5">
+<div class="w-10 h-10 bg-orange-500 rounded flex items-center justify-center text-white font-bold text-xl">E</div>
+<div>
+<div class="font-bold text-white leading-tight">ERP Core</div>
+<div class="text-xs text-orange-400">Operations</div>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="flex-1 px-3 py-4 space-y-1">
+<a class="sidebar-transition flex items-center px-3 py-2 text-sm font-medium rounded-md hover:bg-white/5 group" href="#">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Dashboard
+      </a>
+<a class="sidebar-transition flex items-center px-3 py-2 text-sm font-medium rounded-md hover:bg-white/5" href="#">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Sales
+      </a>
+<a class="sidebar-transition flex items-center px-3 py-2 text-sm font-medium rounded-md hover:bg-white/5" href="#">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Inventory
+      </a>
+<a class="sidebar-transition flex items-center px-3 py-2 text-sm font-medium rounded-md hover:bg-white/5" href="#">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Purchasing
+      </a>
+<a class="sidebar-transition flex items-center px-3 py-2 text-sm font-medium rounded-md hover:bg-white/5" href="#">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Finance
+      </a>
+<a class="sidebar-transition flex items-center px-3 py-2 text-sm font-medium rounded-md hover:bg-white/5" href="#">
+<svg class="mr-3 h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        People
+      </a>
+<a class="sidebar-active sidebar-transition flex items-center px-3 py-2 text-sm font-medium rounded-md text-white" href="#">
+<svg class="mr-3 h-5 w-5 text-orange-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+        Settings
+      </a>
+</nav>
+<!-- Sidebar Footer Support -->
+<div class="p-4 mt-auto">
+<div class="bg-slate-800/50 rounded-lg p-4 border border-white/5">
+<p class="text-xs text-slate-400 mb-2 uppercase tracking-wider font-semibold">Support</p>
+<button class="flex items-center text-sm font-medium text-white hover:text-orange-400 transition-colors">
+<svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          Need assistance?
+        </button>
+</div>
+</div>
+</aside>
+<!-- END: Sidebar Navigation -->
+<!-- BEGIN: Main Content Area -->
+<main class="flex-1 flex flex-col overflow-y-auto">
+<!-- BEGIN: Top Bar -->
+<header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-8 shrink-0">
+<div data-purpose="breadcrumb">
+<p class="text-[10px] font-bold text-orange-600 uppercase tracking-widest leading-none">Workspace</p>
+<h1 class="text-xl font-bold text-slate-900 leading-tight">SYD ERP</h1>
+</div>
+<div class="flex items-center space-x-4">
+<div class="flex bg-slate-50 border border-slate-200 rounded text-xs">
+<div class="px-3 py-1.5 border-r border-slate-200"><span class="text-slate-400 mr-1">Branch:</span> <span class="font-semibold">Main</span></div>
+<div class="px-3 py-1.5"><span class="text-slate-400 mr-1">Period:</span> <span class="font-semibold">Q2 2026</span></div>
+</div>
+<button class="p-2 text-slate-400 hover:text-slate-600">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="flex items-center space-x-3 border-l border-slate-200 pl-4">
+<img alt="User" class="w-8 h-8 rounded object-cover border border-slate-200" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDHdN8vxxbmmkPL18v-ZPEUW-OcO5648lVL8diBmrmQCapEyVoloLOgnps9Hm1F-llSeQYhgR8TlL01AKSH64HVPVqsJypYmjolyVXRKA3RmURkBW2tjrEQu41p4ilIV5WkSWOBhaR-uhJLLY_9tIWX3VVv2GkBVUYRbsuENkp1ctmoqicolx66HwKOE7-txQs5muWyMQBDntshy5Arkl5yK9ZpQpPG75wlRvC19v5UIP1Kvmp2HAzQQ7s93bReZD3B39yjtMM-8Yc"/>
+<span class="text-sm font-semibold text-slate-800">Ari Santos</span>
+<button class="text-sm font-bold text-red-600 hover:text-red-700 ml-4">Logout</button>
+</div>
+</div>
+</header>
+<!-- END: Top Bar -->
+<!-- BEGIN: Settings Content -->
+<div class="p-8 max-w-6xl mx-auto w-full">
+<!-- Page Header -->
+<div class="flex justify-between items-start mb-8">
+<div>
+<h2 class="text-3xl font-bold text-slate-900">Settings</h2>
+<p class="text-slate-500 mt-1">Frontend-only workspace preferences for profile, company, notifications, and display.</p>
+</div>
+<button class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2.5 px-6 rounded shadow-sm transition-colors">
+          Save Preferences
+        </button>
+</div>
+<!-- Settings Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- BEGIN: Profile Section -->
+<section class="settings-card orange-accent p-6" data-purpose="profile-settings">
+<h3 class="text-sm font-semibold text-slate-500 mb-6 uppercase tracking-wide">Profile</h3>
+<div class="space-y-4">
+<div>
+<label class="block text-sm font-bold text-slate-700 mb-1.5">Name</label>
+<input placeholder="Enter your full name" type="text" value="Ari Santos"/>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 mb-1.5">Email</label>
+<input placeholder="your@email.com" type="email" value="ari@syd-erp.local"/>
+</div>
+</div>
+</section>
+<!-- END: Profile Section -->
+<!-- BEGIN: Company Section -->
+<section class="settings-card orange-accent p-6" data-purpose="company-settings">
+<h3 class="text-sm font-semibold text-slate-500 mb-6 uppercase tracking-wide">Company</h3>
+<div class="space-y-4">
+<div>
+<label class="block text-sm font-bold text-slate-700 mb-1.5">Branch</label>
+<select>
+<option selected="">Main</option>
+<option>Secondary</option>
+<option>International</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 mb-1.5">Fiscal period</label>
+<select>
+<option selected="">Q2 2026</option>
+<option>Q3 2026</option>
+<option>Q4 2026</option>
+</select>
+</div>
+</div>
+</section>
+<!-- END: Company Section -->
+<!-- BEGIN: Notifications Section -->
+<section class="settings-card orange-accent p-6" data-purpose="notification-settings">
+<h3 class="text-sm font-semibold text-slate-500 mb-6 uppercase tracking-wide">Notifications</h3>
+<div class="space-y-5">
+<div class="flex items-center justify-between">
+<span class="text-sm font-bold text-slate-700">Approval reminders</span>
+<input checked="" class="h-4 w-4 text-orange-600 focus:ring-orange-500 border-slate-300 rounded" type="checkbox"/>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-bold text-slate-700">Inventory alerts</span>
+<input checked="" class="h-4 w-4 text-orange-600 focus:ring-orange-500 border-slate-300 rounded" type="checkbox"/>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-bold text-slate-700">Weekly digest</span>
+<input class="h-4 w-4 text-orange-600 focus:ring-orange-500 border-slate-300 rounded" type="checkbox"/>
+</div>
+</div>
+</section>
+<!-- END: Notifications Section -->
+<!-- BEGIN: Appearance Section -->
+<section class="settings-card orange-accent p-6" data-purpose="appearance-settings">
+<h3 class="text-sm font-semibold text-slate-500 mb-6 uppercase tracking-wide">Appearance</h3>
+<div class="space-y-4">
+<div>
+<label class="block text-sm font-bold text-slate-700 mb-1.5">Density</label>
+<select>
+<option selected="">Comfortable</option>
+<option>Compact</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-bold text-slate-700 mb-1.5">Theme</label>
+<select>
+<option selected="">ERP Core</option>
+<option>Dark Mode</option>
+<option>High Contrast</option>
+</select>
+</div>
+</div>
+</section>
+<!-- END: Appearance Section -->
+</div>
+</div>
+<!-- END: Settings Content -->
+</main>
+<!-- END: Main Content Area -->
+</body></html>

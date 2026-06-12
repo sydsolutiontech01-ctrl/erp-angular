@@ -1,0 +1,186 @@
+.table-shell {
+  display: grid;
+  gap: 12px;
+}
+
+.table-panel {
+  overflow: hidden;
+  border: 1px solid rgba(139, 114, 100, 0.3);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.table-panel h3 {
+  margin: 0;
+  border-bottom: 1px solid var(--color-surface-container);
+  padding: 10px 14px;
+  color: var(--color-on-surface);
+  background: rgba(243, 244, 245, 0.5);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+}
+
+.table-search {
+  position: relative;
+  min-width: min(260px, 100%);
+}
+
+.table-filter {
+  display: grid;
+  gap: 6px;
+}
+
+.table-filter span,
+.clear-filters {
+  color: var(--color-primary-container);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.clear-filters {
+  border: 1px solid var(--color-outline-variant);
+  border-radius: 6px;
+  padding: 7px 10px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+:host ::ng-deep .table-search .p-autocomplete,
+:host ::ng-deep .table-search .p-autocomplete-input {
+  width: 100%;
+}
+
+:host ::ng-deep .table-search .p-autocomplete-input,
+:host ::ng-deep .table-filter .p-select {
+  min-height: 30px;
+  border-color: var(--color-outline-variant);
+  font-size: 0.78rem;
+}
+
+:host ::ng-deep .table-filter .p-select {
+  min-width: 138px;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  border-top: 1px solid var(--color-surface-container-low);
+  padding: 9px 14px;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.data-table th {
+  color: var(--color-secondary);
+  background: #ffffff;
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.data-table th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+}
+
+.data-table th button.active {
+  color: var(--color-primary-container);
+}
+
+.data-table td {
+  color: #111111;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.data-table tbody tr {
+  transition: background-color 150ms ease;
+}
+
+.data-table tbody tr:hover {
+  background: var(--color-surface-container-low);
+}
+
+.align-end {
+  text-align: right;
+}
+
+.actions-heading {
+  width: 190px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 8px;
+  white-space: nowrap;
+  background: rgba(242, 116, 5, 0.1);
+  color: var(--color-primary-container);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.row-actions button {
+  border: 1px solid var(--color-orange-border);
+  border-radius: 4px;
+  padding: 4px 6px;
+  background: #ffffff;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.row-actions button:hover {
+  background: var(--color-surface-container-low);
+}
+
+.row-actions .danger-action {
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.empty-cell {
+  padding: 24px 18px;
+  color: #6b5a48;
+  text-align: center;
+}

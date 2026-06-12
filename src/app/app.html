@@ -1,40 +1,116 @@
-<div class="erp-shell">
-  <aside class="sidebar" aria-label="Primary navigation">
-    <a class="brand" routerLink="/dashboard" aria-label="ERP home">
-      <span class="brand-mark">E</span>
-      <span>
-        <strong>ERP Core</strong>
-        <small>Operations</small>
-      </span>
-    </a>
+@if (isLoginRoute()) {
+  <router-outlet />
+} @else {
+  <div class="erp-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+      <a class="brand" routerLink="/dashboard" aria-label="ERP home">
+        <span class="brand-logo" aria-hidden="true">
+          <img src="/SYD-Logo.png" alt="" />
+        </span>
+        <span>
+          <strong>ERP Core</strong>
+          <small>Operations</small>
+        </span>
+      </a>
 
-    <nav class="nav-list">
-      @for (item of navItems; track item.route) {
-        <a
-          [routerLink]="item.route"
-          routerLinkActive="active"
-          [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
-        >
-          {{ item.label }}
-        </a>
-      }
-    </nav>
-  </aside>
-
-  <div class="workspace">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">Workspace</p>
-        <h1>SYD ERP</h1>
+      <nav class="nav-list">
+        @for (item of visibleNavItems(); track item.route) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+          >
+            <span class="material-symbols-outlined" aria-hidden="true">{{ item.icon }}</span>
+            {{ item.label }}
+          </a>
+        }
+      </nav>
+      <div class="support-card">
+        <p>Support</p>
+        <span class="support-line">
+          <span class="material-symbols-outlined" aria-hidden="true">help</span>
+          Need assistance?
+        </span>
       </div>
-      <div class="topbar-actions" aria-label="Quick status">
-        <span>Branch: Main</span>
-        <span>Period: Q2 2026</span>
-      </div>
-    </header>
+    </aside>
 
-    <main class="content">
-      <router-outlet />
-    </main>
+    <div class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Workspace</p>
+          <h1 class="font-bold">SYD ERP</h1>
+        </div>
+        <div class="topbar-actions" aria-label="Account and workspace status">
+          <label class="topbar-select">
+            <span>Branch</span>
+            <p-select
+              [(ngModel)]="selectedBranch"
+              [options]="branchOptions"
+              optionLabel="label"
+              optionValue="value"
+              styleClass="topbar-prime-select"
+              appendTo="body"
+              (onChange)="changeBranch()"
+            />
+          </label>
+          <label class="topbar-select">
+            <span>Period</span>
+            <p-select
+              [(ngModel)]="selectedPeriod"
+              [options]="periodOptions"
+              optionLabel="label"
+              optionValue="value"
+              styleClass="topbar-prime-select"
+              appendTo="body"
+              (onChange)="changePeriod()"
+            />
+          </label>
+          <button class="icon-button" type="button" aria-label="Notifications">
+            <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+          </button>
+          <span class="user-chip" aria-label="User account details">
+            <span class="avatar" aria-hidden="true">
+              <span class="material-symbols-outlined">person</span>
+            </span>
+            <span class="flex flex-col"
+              ><span class="user-name">{{ auth.currentUser().name }}</span>
+              <small>{{ auth.currentUser().role }}</small>
+            </span>
+          </span>
+          <button class="logout-button" type="button" (click)="logoutDialogOpen = true">
+            Logout
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <p class="global-notice">{{ notifications.message() }}</p>
+        <router-outlet />
+      </main>
+    </div>
   </div>
-</div>
+
+  <app-modal-dialog
+    [open]="logoutDialogOpen"
+    title="Log out"
+    description="This will return you to the frontend-only login screen."
+    confirmLabel="Logout"
+    [destructive]="true"
+    (closed)="logoutDialogOpen = false"
+    (confirmed)="confirmLogout()"
+  >
+    <form class="dialog-form">
+      <label>
+        <span>Signed in as</span>
+        <input type="text" [value]="auth.currentUser().name" readonly />
+      </label>
+      <label>
+        <span>Destination</span>
+        <input type="text" value="/login" readonly />
+      </label>
+      <p class="dialog-copy">
+        No backend session will be cleared because authentication is not connected yet.
+      </p>
+    </form>
+  </app-modal-dialog>
+}

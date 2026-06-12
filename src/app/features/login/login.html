@@ -1,0 +1,77 @@
+<main class="login-page">
+  <section class="login-brand" aria-label="ERP Core">
+    <a class="brand" href="/dashboard" aria-label="ERP home">
+      <span class="brand-mark">E</span>
+      <span>
+        <strong>ERP Core</strong>
+        <small>Operations workspace</small>
+      </span>
+    </a>
+    <div>
+      <p class="eyebrow">Secure workspace</p>
+      <h1>Sign in to SYD ERP</h1>
+      <p>
+        Access operating metrics, orders, inventory, finance, and people workflows from one
+        frontend workspace.
+      </p>
+    </div>
+  </section>
+
+  <section class="login-panel" aria-label="Login form">
+    <div class="panel-header">
+      <h2>Welcome back</h2>
+      <p>Use your work email and password. This form validates locally for now.</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()" novalidate>
+      <label>
+        <span>Email</span>
+        <input
+          formControlName="email"
+          type="email"
+          autocomplete="email"
+          placeholder="ari@syd-erp.local"
+        />
+      </label>
+      @if (hasError('email', 'required')) {
+        <p class="field-error">Email is required.</p>
+      } @else if (hasError('email', 'email')) {
+        <p class="field-error">Enter a valid email address.</p>
+      }
+
+      <label>
+        <span>Password</span>
+        <div class="password-field">
+          <input
+            formControlName="password"
+            [type]="showPassword ? 'text' : 'password'"
+            autocomplete="current-password"
+            placeholder="Enter password"
+          />
+          <button type="button" (click)="showPassword = !showPassword">
+            {{ showPassword ? 'Hide' : 'Show' }}
+          </button>
+        </div>
+      </label>
+      @if (hasError('password', 'required')) {
+        <p class="field-error">Password is required.</p>
+      }
+
+      <div class="form-row">
+        <label class="checkbox-label">
+          <input formControlName="remember" type="checkbox" />
+          <span>Remember me</span>
+        </label>
+        <button class="link-button" type="button">Forgot password?</button>
+      </div>
+
+      <button class="submit-button" type="submit" [disabled]="loading">
+        {{ loading ? 'Checking...' : 'Sign in' }}
+      </button>
+
+      @if (successMessage) {
+        <p class="success-message">{{ successMessage }}</p>
+      }
+    </form>
+  </section>
+</main>
